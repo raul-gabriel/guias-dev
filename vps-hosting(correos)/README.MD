@@ -12,9 +12,9 @@ Configurar un dominio para que:
 
 ### Ejemplo de configuración
 
-| Servicio | Dirección IP |
-|---|---|
-| VPS (página web) | `169.58.84.167` |
+| Servicio                | Dirección IP    |
+| ----------------------- | --------------- |
+| VPS (página web)        | `169.58.84.167` |
 | Hosting cPanel (correo) | `169.58.200.39` |
 
 *Las IP deben reemplazarse por las correspondientes a cada proyecto.*
@@ -35,6 +35,7 @@ ns2.perfect-dns.com
 ```
 
 **Importante:**
+
 - Los nameservers se modifican en el panel del registrador del dominio.
 - No se modifican desde Zone Editor.
 - Cada proveedor puede proporcionar nameservers diferentes.
@@ -61,11 +62,11 @@ A partir de este momento, los registros deben configurarse en la zona DNS que ad
 
 Crear o modificar estos registros:
 
-| Nombre | Tipo | Contenido |
-|---|---|---|
-| `dominio.com` | A | IP del VPS |
+| Nombre            | Tipo  | Contenido     |
+| ----------------- | ----- | ------------- |
+| `dominio.com`     | A     | IP del VPS    |
 | `www.dominio.com` | CNAME | `dominio.com` |
-| `*.dominio.com` | A | IP del VPS |
+| `*.dominio.com`   | A     | IP del VPS    |
 
 Ejemplo:
 
@@ -89,9 +90,9 @@ El correo debe permanecer en el hosting, no en el VPS.
 
 Crear o modificar:
 
-| Nombre | Tipo | Contenido |
-|---|---|---|
-| `mail.dominio.com` | A | IP del hosting |
+| Nombre             | Tipo | Contenido      |
+| ------------------ | ---- | -------------- |
+| `mail.dominio.com` | A    | IP del hosting |
 
 Ejemplo:
 
@@ -105,9 +106,9 @@ Si existe un registro `CNAME` para `mail`, eliminarlo antes de crear el registro
 
 Configurar el registro MX:
 
-| Nombre | Tipo | Prioridad | Destino |
-|---|---|---|---|
-| `dominio.com` | MX | 10 | `mail.dominio.com` |
+| Nombre        | Tipo | Prioridad | Destino            |
+| ------------- | ---- | --------- | ------------------ |
+| `dominio.com` | MX   | 10        | `mail.dominio.com` |
 
 Ejemplo:
 
@@ -123,14 +124,14 @@ Conservar los registros que el hosting proporciona para sus servicios, siempre q
 
 Ejemplos:
 
-| Nombre | Tipo | Contenido |
-|---|---|---|
-| `webmail.dominio.com` | A | IP del hosting |
-| `cpanel.dominio.com` | A | IP del hosting |
-| `whm.dominio.com` | A | IP del hosting |
-| `webdisk.dominio.com` | A | IP del hosting |
-| `autoconfig.dominio.com` | A | IP del hosting |
-| `autodiscover.dominio.com` | A | IP del hosting |
+| Nombre                     | Tipo | Contenido      |
+| -------------------------- | ---- | -------------- |
+| `webmail.dominio.com`      | A    | IP del hosting |
+| `cpanel.dominio.com`       | A    | IP del hosting |
+| `whm.dominio.com`          | A    | IP del hosting |
+| `webdisk.dominio.com`      | A    | IP del hosting |
+| `autoconfig.dominio.com`   | A    | IP del hosting |
+| `autodiscover.dominio.com` | A    | IP del hosting |
 
 No reemplazar automáticamente estos registros por la IP del VPS.
 
@@ -154,6 +155,7 @@ En cPanel:
 4. Si aparecen problemas, utilizar los registros recomendados por cPanel.
 
 Importante:
+
 - Mantener un solo registro SPF para el dominio.
 - No copiar registros DKIM de otro proveedor.
 - No eliminar el registro DMARC existente sin necesidad.
@@ -259,3 +261,7 @@ Realizar las siguientes pruebas:
 8. Esperar la propagación DNS y verificar con `dig` antes de dar por terminada la configuración.
 
 **Resultado:** la página web se ejecuta en el VPS, mientras que las cuentas de correo corporativo continúan funcionando desde el hosting cPanel.
+
+## **cPanel → **Email Routing** **
+
+elige `dominio` → marca **Local Mail Exchanger**/**Intercambiador de correo local**
